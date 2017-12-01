@@ -23,4 +23,7 @@ Lambda expressions let you provide the implementation of the abstract method of 
 The signature of the abstract method of the functional interface essentially describes the signature of the lambda expression. We call this abstract method a _function descriptor_.
 
 ### Common functional interfaces in Java 8
-![Common functional interfaces in Java 8](https://3.downloader.disk.yandex.ru/disk/81b8e1fe1f92fc9bc67e1c74e61e0fcc4edab757575599acc13a1c5bfe8646ef/5a218918/Kn0Kvk4Ok1jpH8eMITTB1TM8sBKygsFqOt6teuJAfTCbfO22D3toXF1JjNHY7QyRjyoh7TGtzCqE7JK1FpA4ew%3D%3D?uid=0&filename=Screenshot_1.png&disposition=inline&hash=&limit=0&content_type=image%2Fpng&fsize=104426&hid=15f3507cdbc11917df8805f63d973354&media_type=image&tknv=v2&etag=bc0e4b6f584f2a3f213f5922eafb155b)
+![Common functional interfaces in Java 8](https://image.prntscr.com/image/8ekZFvYKToetM1MGRLEfAA.png)
+
+### Examples of lambdas with functional interfaces
+![Examples of lambdas with functional interfaces](https://image.prntscr.com/image/67wXnOMYSTKnxXJYhCZNmg.png)
