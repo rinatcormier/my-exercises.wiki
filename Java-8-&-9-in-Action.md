@@ -15,3 +15,5 @@ A _lambda expression_ can be understood as a concise representation of an anonym
 * _Function_ - We say _function_ because a lambda isn't associated with a particular class like a method is. But like a method, a lambda has a list of parameters, a body, a return type, and a possible list of exceptions that can be thrown.
 * _Passed around_ - A lambda expression can be passed as argument to a method or stored in a variable.
 * _Concise_ - You don't need to write a lot of boilerplate like you do for anonymous classes.
+
+_Functional interface_ is an interface that specifies exactly one abstract method.
