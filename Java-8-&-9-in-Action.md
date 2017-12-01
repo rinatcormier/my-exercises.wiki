@@ -27,3 +27,12 @@ The signature of the abstract method of the functional interface essentially des
 
 ### Examples of lambdas with functional interfaces
 ![Examples of lambdas with functional interfaces](https://image.prntscr.com/image/67wXnOMYSTKnxXJYhCZNmg.png)
+
+### Predicate
+The `java.util.function.Predicate<T>` interface defines an abstract method named `test` that accepts an object of generic type `T` and returns a `boolean`. You might want to use this interface when you need to represent a boolean expression  that uses an of type `T`.
+
+### Consumer
+The `java.util.function.Consumer<T>` interface defines an abstract method `accept` that takes an object of generic type `T` and returns no result (`void`). You might use this interface when you need to access an object of type `T` and perform some operations on it.
+
+### Function
+The `java.util.function.Functions<T, R>` interface defines an abstract method named `apply` that takes an object of generic type `T` as input and returns an object of generic type `R`. You might use this interface when you need to define a lambda that maps information from an input object to an output (for example, extracting the weight of an apple or mapping a string to its length).
