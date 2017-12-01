@@ -36,3 +36,9 @@ The `java.util.function.Consumer<T>` interface defines an abstract method `accep
 
 ### Function
 The `java.util.function.Functions<T, R>` interface defines an abstract method named `apply` that takes an object of generic type `T` as input and returns an object of generic type `R`. You might use this interface when you need to define a lambda that maps information from an input object to an output (for example, extracting the weight of an apple or mapping a string to its length).
+
+### Primitive specializations
+We described three functional interfaces that are generic: `Predicate<T>`, `Consumer<T>`, and `Function<T, R>`. There are also functional interfaces that are specialized with certain types. Java 8 brings a specialized version of the functional interfaces we described earlier in order to avoid autoboxing operations when the inputs or outputs are primitives. In general, the names of functional interfaces that have a specialization for the input type parameter are preceded by the appropriate primitive type, for example, `DoublePredicate`, `IntConsumer`, `LongBinaryOperator`, `IntFunction`, and so on. The `Function` interface has also variants for the output type parameter: `ToIntFunction<T>`, `IntToDoubleFunction`, and so on. Keep in mind that they're only a starter kit. You can always make your own if needed! It is often recommended to use your own interfaces because a domain-specific name can help with program comprehension and maintenance.
+
+### Common functional interfaces in Java 8
+![Common functional interfaces in Java 8](https://image.prntscr.com/image/lJQwo5gYTAyAXMEin2phBA.png)
