@@ -17,3 +17,5 @@ A _lambda expression_ can be understood as a concise representation of an anonym
 * _Concise_ - You don't need to write a lot of boilerplate like you do for anonymous classes.
 
 _Functional interface_ is an interface that specifies exactly one abstract method.
+
+Lambda expressions let you provide the implementation of the abstract method of a functional interface directly inline and _treat the whole expression as an instance of a functional interface_ (more technically speaking, an instance of a _concrete implementation_ of the functional interface).
