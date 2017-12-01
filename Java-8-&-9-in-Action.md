@@ -8,3 +8,10 @@ Following are the key concepts you should take away from this chapter:
 * Passing code is a way to give new behaviors as arguments to a method. But it's verbose prior to Java 8. Anonymous classes helped a bit before Java 8 to get rid of the verbosity associated with declaring multiple concrete classes for an interface that are needed only once.
 
 The Java API contains many methods that can be parameterized with different behaviors, which include sorting, threads, and GUI handling.
+
+### Chapter 3. Lambda expressions
+A _lambda expression_ can be understood as a concise representation of an anonymous function that can be passed around: it doesn't have a name, but it has a list of parameters, a body, a return type, and also possibly a list of exceptions that can by thrown. That's one big definition; let's break it down:
+* _Anonymous_ - We say _anonymous_ because it doesn't have an explicit name like a method would normally have: less to write and think about!
+* _Function_ - We say _function_ because a lambda isn't associated with a particular class like a method is. But like a method, a lambda has a list of parameters, a body, a return type, and a possible list of exceptions that can be thrown.
+* _Passed around_ - A lambda expression can be passed as argument to a method or stored in a variable.
+* _Concise_ - You don't need to write a lot of boilerplate like you do for anonymous classes.
