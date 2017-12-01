@@ -1,5 +1,5 @@
 ## Notes from [Java 8 & 9 in Action](https://www.manning.com/books/java-8-and-9-in-action) book.
-### Chapter 2
+### Chapter 2. Passing code with behavior parameterization
 _Behavior parameterization_ is a software development pattern that lets you handle frequent requirement changes. In a nutshell, it means taking a block of code and making it available without executing it. This block of code can be called later by other parts of your programs, which means that you can defer the execution of that block of code. For instance, you could pass the block of code as an argument to another method that will execute it later. As a result, the method's behavior is parameterized based on that block of code.
 ### Summary
 Following are the key concepts you should take away from this chapter:
