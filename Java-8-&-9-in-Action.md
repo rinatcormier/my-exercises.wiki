@@ -19,3 +19,5 @@ A _lambda expression_ can be understood as a concise representation of an anonym
 _Functional interface_ is an interface that specifies exactly one abstract method.
 
 Lambda expressions let you provide the implementation of the abstract method of a functional interface directly inline and _treat the whole expression as an instance of a functional interface_ (more technically speaking, an instance of a _concrete implementation_ of the functional interface).
+
+The signature of the abstract method of the functional interface essentially describes the signature of the lambda expression. We call this abstract method a _function descriptor_.
