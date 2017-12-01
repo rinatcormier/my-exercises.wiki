@@ -42,3 +42,6 @@ We described three functional interfaces that are generic: `Predicate<T>`, `Cons
 
 ### Common functional interfaces in Java 8
 ![Common functional interfaces in Java 8](https://image.prntscr.com/image/lJQwo5gYTAyAXMEin2phBA.png)
+
+### Examples of lambdas with functional interfaces
+![Examples of lambdas with functional interfaces](https://image.prntscr.com/image/JrexPuUiTsGxsK2Iekgrug.png)
