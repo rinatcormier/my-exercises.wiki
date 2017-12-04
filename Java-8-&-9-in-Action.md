@@ -45,3 +45,25 @@ We described three functional interfaces that are generic: `Predicate<T>`, `Cons
 
 ### Examples of lambdas with functional interfaces
 ![Examples of lambdas with functional interfaces](https://image.prntscr.com/image/JrexPuUiTsGxsK2Iekgrug.png)
+
+### What about exceptions, lambdas, and functional interfaces?
+Note that none of the functional interfaces allow for a checked exception to be thrown. You have two options if you need a lambda expression to throw an exception: define your own functional interface that declares the checked exception, or wrap the lambda with a `try/catch` block.
+
+Example of explicitly declared checked exception of your own functional interface:
+```
+@FunctionalInterface
+public interface BufferedReaderProcessor {
+    String process(BufferedReader b) throws IOException;
+}
+```
+
+Example of explicitly catching the exception:
+```
+Function<BufferedReader, String> f = (BufferedReader b) -> {
+    try {
+        return b.readLine();
+    } catch (IOException e) {
+        throw new RuntimeException(e);
+    }
+};
+```
