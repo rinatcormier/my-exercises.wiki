@@ -67,3 +67,18 @@ Function<BufferedReader, String> f = (BufferedReader b) -> {
     }
 };
 ```
+
+### Type checking
+The type of a lambda is deduced from the context in which the lambda is used. The type expected for the lambda expression inside the context (for example, a method parameter that it's passed to or a local variable that it's assigned to) is called the _target type_.
+
+### Deconstructing the type-checking process of a lambda expression
+![Deconstructing the type-checking process of a lambda expression](https://image.prntscr.com/image/Hs9OC9yTRP_oPvZaAGwrcQ.png)
+
+The type-checking process is deconstructed as follows:
+* First, you look up the declaration of the _filter_ method.
+* Second, it expects as the second formal parameter an object of type _Predicate<Apple>_ (the target type).
+* Third, _Predicate<Apple>_ is a functional interface defining a single abstract method called _test_.
+* Fourth, the method _test_ describes a function descriptor that accepts an _Apple_ and returns a _boolean_.
+* Finally, any actual argument to the _filter_ method needs to match this requirement.
+
+Note that if the lambda expression were throwing an exception, then the declared throws clause of the abstract method would also have to match.
