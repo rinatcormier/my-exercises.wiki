@@ -80,3 +80,33 @@ You may have heard of the term _closure_ and may be wondering whether lambdas me
 ![Examples of lambdas and method reference equivalents](https://image.prntscr.com/image/GPDKtRUpQ3SVCocM385y7Q.png)
 
 You can think of method references as syntactic sugar for lambdas that refer only to a single method because you write less to express the same thing.
+
+### Recipe for constructing method references
+There are three main kinds of method references:
+1. A method reference to a _static method_ (for example, the method `parseInt` of `Integer`, written `Integer::parseInt`)
+1. A method reference to an instance of an arbitrary type (for example, the method `length` of a `String`, written `String::length`)
+1. A method reference to an _instance method of an existing object or expression_ (for example, suppose you have a local variable `expensiveTransaction` that holds an object of type `Transaction`, which supports an instance method `getValue`; you can write `expensiveTransaction::getValue`)
+
+The second and third kinds of method references may be a bit overwhelming at first. The idea with the second kind of method references such as `String::length` is that you're referring to a method to an object that will be supplied as one of the parameters of the lambda. For example, the lambda expression `(String s) -> s.toUpperCase()` can be rewritten as `String::toUpperCase`. But the third kind of method references refers to a situation when you're calling a method in a lambda to an external object that already exists. For example, the lambda expression `() -> expensiveTransaction.getValue()` can be rewritten as `expensiveTransaction::getValue`. This third kind of method reference is particularly useful when you need to pass around a method defined as a private helper. For example, say you defined a helper method `isValidName`:
+```
+private boolean isValidName(String string) {
+    return Character.isUpperCase(string.charAt(0));
+}
+```
+You can now pass this method around in the context of a `Predicate<String>` using a method reference:
+```
+filter(words, this::isValidName)
+```
+**Recipes for constructing method references for three different types of lambda expressions**
+![Recipes for constructing method references for three different types of lambda expressions](https://image.prntscr.com/image/0cz0tm9eTiqYe0FqHO8OXQ.png)
+Note that there are also special forms of method references for constructors, array constructors, and super-calls. Let's apply method references in a concrete example. Say you'd like to sort a `List` of strings, ignoring case differences. The `sort` method on a `List` expects a `Comparator` as parameter. You saw earlier that `Comparator` describes a function descriptor with the signature `(T, T) -> int`. You can define a lambda expression that leverages the method `compareToIgnoreCase` in the `String` class as follows (note that `compareToIgnoreCase` is predefined in the `String` class):
+```
+List<String> str = Arrays.asList("a","b","A","B");
+str.sort((s1, s2) -> s1.compareToIgnoreCase(s2));
+```
+The lambda expression has a signature compatible with the function descriptor of `Comparator`. Using the recipes described previously, the example can also be written using a method reference as follows, which is more to the point:
+```
+List<String> str = Arrays.asList("a","b","A","B");
+str.sort(String::compareToIgnoreCase);
+```
+Note that the compiler goes through a similar type-checking process as for lambda expressions to figure out whether a method reference is valid with a given functional interface: the signature of the method reference has to match the type of the context.
