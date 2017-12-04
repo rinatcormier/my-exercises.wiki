@@ -81,4 +81,4 @@ The type-checking process is deconstructed as follows:
 * Fourth, the method _test_ describes a function descriptor that accepts an _Apple_ and returns a _boolean_.
 * Finally, any actual argument to the _filter_ method needs to match this requirement.
 
-Note that if the lambda expression were throwing an exception, then the declared throws clause of the abstract method would also have to match.
+Note that if the lambda expression were throwing an exception, then the declared `throws` clause of the abstract method would also have to match.
