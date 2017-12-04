@@ -74,3 +74,9 @@ Note that if the lambda expression were throwing an exception, then the declared
 
 ### Restrictions on local variables. Closure.
 You may have heard of the term _closure_ and may be wondering whether lambdas meet the definition of a closure (not to be confused with the Clojure programming language). To put it scientifically, a _closure_ is an instance of a function that can reference nonlocal variables of that function with no restrictions. For example, a closure could be passed as argument to another function. It could also _access_ and _modify_ variables defined outside its scope. Now Java 8 lambdas and anonymous classes do something similar to closures: they can be passed as argument to methods and can access variables outside their scope. But they have a restriction: they can't modify the content of local variables of a method in which the lambda is defined. Those variables have to be implicitly final. It helps to think that lambdas close over _values_ rather than _variables_. As explained previously, this restriction exists because local variables live on the stack and are implicitly confined to the thread they're in. Allowing capture of mutable local variables opens new thread-unsafe possibilities, which are undesirable (instance variables are fine because they live on the heap, which is shared across threads).
+
+## Method reference
+### Examples of lambdas and method reference equivalents
+![Examples of lambdas and method reference equivalents](https://image.prntscr.com/image/GPDKtRUpQ3SVCocM385y7Q.png)
+
+You can think of method references as syntactic sugar for lambdas that refer only to a single method because you write less to express the same thing.
