@@ -1,3 +1,4 @@
+## Notes from [Java 8 & 9 in Action](https://www.manning.com/books/java-8-and-9-in-action) book.
 ### Chapter 3. Lambda expressions
 A _lambda expression_ can be understood as a concise representation of an anonymous function that can be passed around: it doesn't have a name, but it has a list of parameters, a body, a return type, and also possibly a list of exceptions that can by thrown. That's one big definition; let's break it down:
 * _Anonymous_ - We say _anonymous_ because it doesn't have an explicit name like a method would normally have: less to write and think about!
