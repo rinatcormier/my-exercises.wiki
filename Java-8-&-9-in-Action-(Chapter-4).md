@@ -14,3 +14,12 @@ What exactly is a _stream_? A short definition is "a sequence of elements from a
 In addition, stream operations have two important characteristics:
 * _Pipelining_ - Many stream operations return a stream themselves, allowing operations to be chained and from a larger pipeline. This enables certain optimizations that we explain in the next chapter, such as _laziness_ and _short-circuiting_. A pipeline of operations can be viewed as a database-like query on the data source.
 * _Internal iteration_ - In contrast to collections, which are iterated explicitly using an iterator, stream operations do the iteration behind the scenes for you.
+
+### Summary
+Here are some key concepts to take away from this chapter:
+* A stream is a sequence of elements from a source that supports data processing operations.
+* Streams make use of internal iteration: the iteration is abstracted away through operations such as _filter_, _map_, and _sorted_.
+* There are two types of stream operations: intermediate and terminal operations.
+* Intermediate operations such as _filter_ and _map_  return a stream and can be chained together. They're used to set up a pipeline of operations but don't produce any result.
+* Terminal operations such as _forEach_ and _count_ return a nonstream value and process a stream pipeline to return a result.
+* The elements of a stream are computed on demand.
