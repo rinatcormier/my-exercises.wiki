@@ -8,4 +8,12 @@ In order to switch on basic security in Spring Boot Application you just need to
 </dependency>
 ```
 In this case for authenticating Spring Boot uses default credentials:  
-_user/{password generates automatically when application starts, see logs}_
+```
+user/{generates random password automatically when application starts, see logs}
+```
+
+If you want to change default credentials use next properties in _application.properties_ file:
+```
+security.user.name
+security.user.password
+```
