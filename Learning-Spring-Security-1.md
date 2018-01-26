@@ -17,3 +17,18 @@ If you want to change default credentials use next properties in _application.pr
 security.user.name
 security.user.password
 ```
+
+In order to use authentication with login page it's need to add Java Config class with security configurations:
+```
+@EnableWebSecurity
+public class LssSecurityConfig extends WebSecurityConfigurerAdapter {
+
+    @Autowired
+    public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception { // @formatter:off
+        auth
+            .inMemoryAuthentication()
+            .withUser("user").password("pass").roles("USER");
+    } // @formatter:on
+}
+```
+In this way default login page defined implicitly.
