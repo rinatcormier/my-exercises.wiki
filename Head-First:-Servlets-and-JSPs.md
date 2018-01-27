@@ -3,3 +3,7 @@ HTTP runs on top of TCP/IP. If you're not familiar with those networking protoco
 
 ## HTML is part of the HTTP response
 An HTTP response can _contain_ HTML. HTTP adds header information to the top of whatever content is in the response (in other words, the _thing_ coming back from the server). An HTML browser uses that header info to help process the HTML page. Think of the HTML content as data pasted inside an HTTP response.
+
+## Anatomy of an HTTP response, and what the heck is a "MIME type"?
+An HTTP response has both a header and a body. The header info tells the browser about the protocol being used, whether the request was successful, and what kind of content is included in the body. The body contains the contents (for example, HTML) for the browser to display.  
+The content-type response header's value is known as a MIME type. The MIME type tells the browser what kind of data the browser will know how to render it. Notice that the MIME type value relates to the values listed in the HTTP request's "Accept" header.
