@@ -6,4 +6,5 @@ An HTTP response can _contain_ HTML. HTTP adds header information to the top of 
 
 ## Anatomy of an HTTP response, and what the heck is a "MIME type"?
 An HTTP response has both a header and a body. The header info tells the browser about the protocol being used, whether the request was successful, and what kind of content is included in the body. The body contains the contents (for example, HTML) for the browser to display.  
-The content-type response header's value is known as a MIME type. The MIME type tells the browser what kind of data the browser will know how to render it. Notice that the MIME type value relates to the values listed in the HTTP request's "Accept" header.
+
+The content-type response header's value is known as a MIME type (_Content-Type: text/html_). The MIME type tells the browser what kind of data the browser will know how to render it. Notice that the MIME type value relates to the values listed in the HTTP request's "Accept" header.
