@@ -1,12 +1,26 @@
 ## What is the HTTP protocol?
 HTTP runs on top of TCP/IP. If you're not familiar with those networking protocols, here's the crash course: TCP is responsible for making sure that a file sent from one network node to another ends up as a complete file at the destination, even though the file is split into chunks when it's sent. IP is the underlying protocol that moves/routes the chunks (packets) from one host to another on their way to the destination. HTTP, then, is another network protocol that has  Web-specific features, but it depends on TCP/IP to get the complete request and response from one place to another. The structure of an HTTP conversation is a simple **Request/Response** sequence; a browser _requests_, and a server _responds_.
 
-## HTML is part of the HTTP response
+### HTML is part of the HTTP response
 An HTTP response can _contain_ HTML. HTTP adds header information to the top of whatever content is in the response (in other words, the _thing_ coming back from the server). An HTML browser uses that header info to help process the HTML page. Think of the HTML content as data pasted inside an HTTP response.
 
-## Anatomy of an HTTP response, and what the heck is a "MIME type"?
+### Anatomy of an HTTP response, and what the heck is a "MIME type"?
 An HTTP response has both a header and a body. The header info tells the browser about the protocol being used, whether the request was successful, and what kind of content is included in the body. The body contains the contents (for example, HTML) for the browser to display.  
 
 The content-type response header's value is known as a MIME type (_Content-Type: text/html_). The MIME type tells the browser what kind of data the browser will know how to render it. Notice that the MIME type value relates to the values listed in the HTTP request's "Accept" header.
 
 ![How servlet process request](https://image.ibb.co/iom4EG/how_servlet_processes_requests.png)
+
+## Session management
+The HTTP protocol uses _stateless_ connections. The client browser makes a connection to the server, sends the request, gets the response, and closes the connection. In other words, the connection exists for only a _single_ request/response.
+
+_Because_ the connections don't persist, the Container doesn't recognize that the client making a second request is the same client from a previous request. As far as the Container's concerned, **each request is from a new client**.
+
+### The client needs a unique session ID
+The idea is simple: on the client's first request, the Container generates a unique session ID and gives it back to the client with response. _**The client sends back the session ID with each subsequent request**_. The Container sees, the ID, finds the matching session, and associates the session with the request.
+
+### How do the Client and Container exchange Session ID info?
+Somehow, the Container has to get the session ID to the client as part of the response, and the client has to send back the session ID as part of the request. The simplest and most common way to exchange the info is through _cookies_.
+
+![Cookies](https://image.prntscr.com/image/SRdB67SlQIusaqPaHOqXpA.png)
+![Cookies](https://image.prntscr.com/image/1ULoRVerSYWzfUtFA-jh8g.png)
