@@ -24,3 +24,6 @@ Somehow, the Container has to get the session ID to the client as part of the re
 
 ![Cookies](https://image.prntscr.com/image/SRdB67SlQIusaqPaHOqXpA.png)
 ![Cookies](https://image.prntscr.com/image/1ULoRVerSYWzfUtFA-jh8g.png)
+
+### A client with cookies disabled will ignore "Set-Cookie" response headers
+If a client doesn't accept cookies, you won't get an exception. No bells and sirens going off to tell you that your attempt to have a session with this client went wrong. No, it just means the client ignores your attempt to set a cookie with the session ID. In your code, if you do NOT use URL rewriting, it means that getSession() will always return a NEW session (i.e. one that always returns "true" when you call isNew() on it). The client simply never sends back a request that has a session ID cookie header.
