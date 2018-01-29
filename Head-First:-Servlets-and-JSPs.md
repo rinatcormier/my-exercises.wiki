@@ -30,3 +30,14 @@ If a client doesn't accept cookies, you won't get an exception. No bells and sir
 
 ### Can I use cookies for other things, or are they only for sessions?
 Although cookies _were_ originally designed to help support session state, you _can_ use custom cookies for other things. Remember, a cookie is nothing more than a little piece of data (a name/value String pair) exchanged between the client and server. The server _sends_ the cookie to the client, and the client _returns_ the cookie when the client makes another request. **One cool thing about cookies is that the _user_ doesn't have to get involved - the cookie exchange is automatic (assuming cookies are enabled on the client, of course).** By default, a cookie lives only as long as a session; once the client quits his browser, the cookie disappears. That's how the "JSESSIONID" cookie works. **But you can tell a cookie to stay alive even AFTER the browser shuts down.**
+
+## Session migration
+_**Only HttpSession objects (and their attributes) move from one VM to another.**_ There is one ServletContext _per VM_. There is one ServletConfig _per servlet_, _per VM_. _**But there is only one HttpSession object for a given session ID per web app, regardless of how many VM's the app is distributed across.**_
+![The Beer Web App distributed across two VMs](https://image.prntscr.com/image/blwtJZ0oSGSWzWGiNucoog.png)
+
+### Session migration in action
+How an app server vendor handles clustering and web app distribution varies with each vendor, and there's no guarantee in the J2EE spec that a vendor has to support distributed apps. But the picture here gives you a high-level idea of how it works. The key point is that while other parts of the app are _replicated_ on each node/VM, the session objects are _moved_. And that _is_ guaranteed. In other words, if the vendor _does_ support distributed apps, the the Container is _required_ to migrate sessions across VMs. And that includes migrating session attributes as well.
+![Session migration in action](https://image.prntscr.com/image/VHsSIom_TxqxSiSGAhGqkw.png)
+![Session migration in action](https://image.prntscr.com/image/oQXWFxxfSeiLREf44qqJkA.png)
+![Session migration in action](https://image.prntscr.com/image/RzuVdQTqRS_iaYGz8GrZfA.png)
+![Session migration in action](https://image.prntscr.com/image/1ie-WLtNSv64yOiwKldhrQ.png)
