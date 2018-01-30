@@ -53,3 +53,5 @@ Since it's _possible_ that an HttpSession can migrate from one VM to another, th
 **But a Container is not required to use Serialization** as the means for migrating the HttpSession object!
 
 What does this mean to you? **Simple: make sure your attribute class types are Serializable and you never have to worry about it**. But if they're _not_ Serializable (which could be because one of the attribute object's instance variables is not Serializable), have your attribute object class implement HttpSessionActivationListener and use the activation/passivation callbacks to work around it.
+
+## Web app security
