@@ -76,3 +76,37 @@ The three types above - BASIC, DIGEST, and CLIENT-CERT - all use the browser's s
 
 ### Summary of Authentication types
 ![Summary of Authentication types](https://image.prntscr.com/image/o0hGP076RbCaNWcPKc6Apg.png)
+
+**Question: What does data integrity have to do with Authentication?**  
+**Answer:** When you're authenticating a user, she's sending you her username and password. **Data integrity** and **confidentiality** refers to the degree to which an eavesdropper can steal or tamper with this information. In a moment, we'll talk about how to implement data integrity and confidentially during login.
+
+Data _integrity_ means that the data that arrives is the same as the data that was sent. In other words, nobody tampered with it along the way. Data _confidentiality_ means that nobody else can see the data along the way. Most of the time, though, we treat data integrity and confidentiality as a single goal - things you do to _protect data during transmission_.
+
+### Securing data in transit: HTTPS to the rescue
+When you tell a J2EE Container that you want to implement data confidentiality and/or integrity, the J2EE spec guarantees that the data to be transmitted will travel over a “**protected transport layer connection**”. In other words, Containers are not _required_ to use any specific protocol to handle secure transmissions, but in practice they nearly all use HTTPS over SSL.
+![HTTP request - not secured](https://image.prntscr.com/image/7zISnqzDTL_73Hzy1zUDqA.png)
+![A secured HTTPS over SSL request](https://image.prntscr.com/image/Nf8czwsCTsyidJCE_FvY1Q.png)
+
+### Protecting the request data
+Remember that in the DD, the <security-constraint> is about what happens _after_ the request. In other words, the client has already made the request when the Container starts looking at the <security-constraint> elements to decide how to respond. _The request data has already been sent over the wire_. How can you possibly remind the browser that, “Oh, by the way... if the user happens to request _this_ resource, switch to secure sockets (SSL) _before_ sending the request.”  
+
+What can you do?  
+
+You already know how to force the client to get a login screen—by defining a constrained resource in the DD, the Container will automatically trigger the authentication process when an unauthenticated user makes the request.  
+So now we have to figure out how to protect the data coming in from a request... even (and sometimes _especially_) when the client has not yet logged in.  
+
+We might want to protect their login data!
+
+![](https://image.prntscr.com/image/sHM4f0IWSLuZ8t9L14Odcg.png)
+![](https://image.prntscr.com/image/Og7H8vTOToiAETUF8xIZRA.png)
+![](https://image.prntscr.com/image/bvSR_4vaR22iuVwaCu8wpA.png)
+![](https://image.prntscr.com/image/TpVJ7QKzTc_DzxiPWNCO2Q.png)
+![](https://image.prntscr.com/image/slLfp3PxTfiwmm1pgScRoQ.png)
+![](https://image.prntscr.com/image/F3ylC06uRvCfCoHidtmrhQ.png)
+
+**Question: I don’t understand why the Container sends back a REDIRECT (301) to the client when the request comes in without a secure connection. Doesn’t it just redirect back to the same original request?**  
+**Answer:** Normally you think of a redirect as meaning “Hey browser, go to a different URL instead.” The redirect is invisible to the client, remember; the client’s browser automatically makes the new request on the URL specified in the redirect (301) header that comes from the server. But with transport security, it’s a little different. Instead of telling the client browser, “Redirect to a different resource”, the Container says, “Re-direct to the same resource, but with a different protocol—use HTTPS instead of HTTP.”
+
+**Question: So, is HTTPS over SSL just built-in to the Container somehow?**  
+**Answer:** It’s not guaranteed by the spec, but it’s extremely likely that your Container is using HTTPS over SSL (secure sockets). But it won’t necessarily be automatic! You probably have to configure SSL in your Container, and more
+importantly—you need a certificate! You’ll have to check your Container’s documentation, but chances are, your Container can generate a certificate that you can use for testing, but for production, you’ll need to get a Public Key certification from an “official” source such as VeriSign.
