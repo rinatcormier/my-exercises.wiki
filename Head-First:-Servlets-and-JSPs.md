@@ -55,3 +55,24 @@ Since it's _possible_ that an HttpSession can migrate from one VM to another, th
 What does this mean to you? **Simple: make sure your attribute class types are Serializable and you never have to worry about it**. But if they're _not_ Serializable (which could be because one of the attribute object's instance variables is not Serializable), have your attribute object class implement HttpSessionActivationListener and use the activation/passivation callbacks to work around it.
 
 ## Web app security
+As a web application developer you need to protect your web site. There are three main kinds of _bad guys_ you need to watch out for: **Impersonators, Upgraders,** and **Eavesdroppers.** **Eavesdroppers** can be the worst. Not only are they trying to scam your _web app_, but they can burn some of your good _clients_ too. A double hit. If an eavesdropper is successful, he'll swipe your client's credit card information and charge up a storm.
+
+### The Big 4 in servlet security
+As far as the servlet specification is concerned, servlet security boils down to four main concepts: **authentication, authorization, confidentiality,** and **data integrity.**
+
+### The security "realm"
+Unfortunately, _**realm**_ is yet another overloaded term in the security world. As far as the servlet spec is concerned, a _**realm**_ is a place where _**authentication**_ information is stored. When you're testing your application in Tomcat, you can use a file called "tomcat-users.xml" (located in tomcat's _conf_ directory, NOT within webapps). That on "tomcat-users.xml" file applies to ALL applications deployed under web-apps. It's commonly known as the _**memory realm**_ because Tomcat reads this file into memory at startup time. While it's great for testing, it's not recommended for production. For one thing you can't modify its contents without restarting Tomcat.
+
+### Authentication
+There are four types of authentication the Container can provide, and the _main_ difference between them is, "How securely is the name and password info transmitted?"
+
+### The FOUR authentication types
+**BASIC** authentication transmits the login information in an encoded (_not encrypted_) form. That might _sound_ secure, but you probably already know that since the encoding scheme (**base64**) is really well known, BASIC provides very weak security.
+**DIGEST** authentication transmits the login information in a more secure way, but because the encryption mechanism isn't widely used, J2EE containers aren't required to support it. For more info on DIGEST authentication, check out the IETF RFC 2617 (www.ietf.org/rfc/rfc2617.txt).
+**CLIENT-CERT** authentication transmits the login information in an extremely secure form, using Public Key Certificates (PKC). The downside to this mechanism is that your clients need to have a certificate before they can login to your system. It's fairly rare for consumers to have a certificate, so CLIENT-CERT authentication is used mainly in business to business scenarios.  
+
+The three types above - BASIC, DIGEST, and CLIENT-CERT - all use the browser's standard pop-up form for inputting the name and password. But the fourth type, FORM, is different.
+**FORM** authentication lets you create your own custom login form out of anything that's legal HTML. But... of all four types, the form-based info is transmitted in the least secure way. The username and password are sent back in the HTTP request, with _no_ encryption.
+
+### Summary of Authentication types
+![Summary of Authentication types](https://image.prntscr.com/image/o0hGP076RbCaNWcPKc6Apg.png)
