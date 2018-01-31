@@ -32,3 +32,5 @@ public class LssSecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 In this way default login page defined implicitly.
+
+**Important:** the general ```anyRequest()``` and the more specific ```.antMatchers("/delete/**")``` - _should be in the order: the more specific first, the more general last_.
