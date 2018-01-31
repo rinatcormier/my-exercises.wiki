@@ -34,3 +34,9 @@ public class LssSecurityConfig extends WebSecurityConfigurerAdapter {
 In this way default login page defined implicitly.
 
 **Important:** the general ```anyRequest()``` and the more specific ```.antMatchers("/delete/**")``` - _should be in the order: the more specific first, the more general last_.
+
+**It'd be better to define a custom login action URL:**
+```
+.loginProcessingUrl("/doLogin")
+```
+The reason we don’t want to stick to the default is because the default exposes the fact that we’re using Spring Security (which is not ideal).
