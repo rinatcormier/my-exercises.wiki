@@ -50,4 +50,4 @@ A couple of quick example of such logic are logging and audit.
 In those cases, instead of having to manually null checks and deal with this scenario manually - it's much easier to have an "anonymous" user to fall back on.
 
 # A Full Registration Flow
-[http://www.baeldung.com/spring-security-registration](The Spring Security Registration series)
+[The Spring Security Registration series](http://www.baeldung.com/spring-security-registration)
