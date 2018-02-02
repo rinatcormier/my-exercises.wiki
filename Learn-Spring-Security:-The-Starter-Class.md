@@ -1,3 +1,4 @@
+# Secure a Simple Spring MVC Application
 ## Basic Security
 In order to switch on basic security in Spring Boot Application you just need to include follow dependency:
 
@@ -47,3 +48,6 @@ The concept of "anonymous authentication" is often times a source of confusion. 
 A couple of quick example of such logic are logging and audit.
 
 In those cases, instead of having to manually null checks and deal with this scenario manually - it's much easier to have an "anonymous" user to fall back on.
+
+# A Full Registration Flow
+[http://www.baeldung.com/spring-security-registration](The Spring Security Registration series)
