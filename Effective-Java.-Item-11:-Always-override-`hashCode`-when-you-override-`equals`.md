@@ -1,0 +1,1 @@
+**You must override `hashCode` in every class that overrides `equals`.
