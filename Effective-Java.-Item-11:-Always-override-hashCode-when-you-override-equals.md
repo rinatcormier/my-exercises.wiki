@@ -14,3 +14,5 @@ A good hash function tends to produce unequal hash codes for unequal instances. 
       1. If the field is an array, treat it as if each significant element were a separate field. That is, compute a hash code for each significant element by applying these rules recursively, and combine the values per step 2.ii. If the array has no significant elements, use a constant, preferably not `0`. If all elements are significant, use `Arrays.hashCode`.
    1. Combine the hash code `c` compared in step 2.i into result as follows: `result = 31 * result + c;`
 1. Return `result`.
+
+When you are finished writing the `hashCode` method, ask yourself whether equal instances have equal hash codes.
